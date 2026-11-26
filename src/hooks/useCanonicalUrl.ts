@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 // Hardcoded rather than window.location.origin so dev and preview hosts never claim to be canonical.
-const SITE_ORIGIN = "https://flux.marcus5914.workers.dev";
+const SITE_ORIGIN = "https://flux.nanika.moe";
 
 function canonicalUrlFor(pathname: string): string {
   const path = pathname.replace(/\/+$/, "") || "/";

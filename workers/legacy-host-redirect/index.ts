@@ -1,8 +1,9 @@
 /**
  * Redirect worker for the retired kapadiya.net hosts of Flux (`sudo`, `flux`)
- * and Flux v2 (`flux-v2`).
+ * and Flux v2 (`flux-v2`), and for the old marcus5914.workers.dev hosts of
+ * Flux, Flux v2, Mahoraga and Reelflux.
  *
- * Each app now lives only on its workers.dev URL. The old hosts exist solely to
+ * Each app now lives only on its nanika.moe host. The old hosts exist solely to
  * 301 their traffic there, path and query intact, so Google transfers their
  * rankings via Search Console's change of address instead of dropping them.
  * Keep them attached here for at least a year after the move.
@@ -43,11 +44,18 @@
  * network and land on the canonical host.
  */
 
-const FLUX_ORIGIN = "https://flux.marcus5914.workers.dev";
+const FLUX_ORIGIN = "https://flux.nanika.moe";
+const FLUX_V2_ORIGIN = "https://flux-v2.nanika.moe";
+// The marcus5914.workers.dev hosts are the apps' old account; the same code is deployed there
+// under each app's old Worker name.
 const ORIGIN_BY_HOST: Record<string, string> = {
   "sudo.kapadiya.net": FLUX_ORIGIN,
   "flux.kapadiya.net": FLUX_ORIGIN,
-  "flux-v2.kapadiya.net": "https://flux-v2.marcus5914.workers.dev",
+  "flux.marcus5914.workers.dev": FLUX_ORIGIN,
+  "flux-v2.kapadiya.net": FLUX_V2_ORIGIN,
+  "flux-v2.marcus5914.workers.dev": FLUX_V2_ORIGIN,
+  "mahoraga.marcus5914.workers.dev": "https://mahoraga.nanika.moe",
+  "reelflux.marcus5914.workers.dev": "https://reelflux.nanika.moe",
 };
 const SERVICE_WORKER_PATH = "/sw.js";
 
@@ -56,7 +64,7 @@ const SERVICE_WORKER_PATH = "/sw.js";
  * `${` so it survives being a template literal here.
  */
 const KILL_SWITCH_SW = `// Tombstone worker for a retired kapadiya.net origin.
-// Unregisters the stale Workbox worker left behind by the move to flux.marcus5914.workers.dev.
+// Unregisters the stale Workbox worker left behind by the move to flux.nanika.moe.
 self.addEventListener("install", function () {
   self.skipWaiting();
 });

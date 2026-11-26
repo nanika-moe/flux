@@ -1,7 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "flux",
+  "account_id": "8fc79b5c3af8bc3d75af99fe3b1b84ea",
   "compatibility_date": "2026-03-03",
+  "routes": [{ "pattern": "flux.nanika.moe", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": {
     "enabled": true,
   },
