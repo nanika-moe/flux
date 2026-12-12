@@ -4,12 +4,14 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { sitemap } from "./vite-sitemap.ts";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    sitemap(),
     VitePWA({
       registerType: "prompt",
       injectRegister: "auto",
