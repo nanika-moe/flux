@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Play, LogIn, LogOut } from "lucide-react";
 import { useConvexAuth } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
+import { DISCORD_INVITE, DISCORD_LOGO_PATH, markDiscordJoined } from "../lib/discord-prompt";
 
 interface HeaderProps {
   title?: string;
@@ -52,6 +53,19 @@ export function Header({ title, subtitle }: HeaderProps) {
         )}
 
         <nav className="flex items-center gap-4 justify-self-end">
+          <a
+            href={DISCORD_INVITE}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={markDiscordJoined}
+            aria-label="Join our Discord"
+            title="Join our Discord"
+            className="flex items-center justify-center w-8 h-8 rounded text-[#a1a1aa] hover:text-white hover:bg-[#5865f2] focus-visible:text-white focus-visible:bg-[#5865f2] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-4 h-4">
+              <path d={DISCORD_LOGO_PATH} />
+            </svg>
+          </a>
           {isLoading ? (
             <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium bg-[#151515] border border-[#2a2a2a] text-[#a1a1aa]">
               <span className="w-3.5 h-3.5 rounded-full border border-current border-t-transparent animate-spin" />

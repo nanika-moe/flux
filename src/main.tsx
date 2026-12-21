@@ -6,7 +6,6 @@ import { ConvexReactClient } from "convex/react";
 import { Providers } from "./lib/query-client";
 import "./index.css";
 import App from "./App.tsx";
-import { startDiscordPrompt } from "./lib/discord-prompt";
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
 
@@ -21,5 +20,3 @@ createRoot(document.getElementById("root")!).render(
     </ConvexAuthProvider>
   </StrictMode>,
 );
-
-startDiscordPrompt();

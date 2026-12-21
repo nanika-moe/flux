@@ -7,6 +7,7 @@ import { useContentDetailsQuery } from "../hooks/useContentDetailsQuery";
 import { useSeasonQuery } from "../hooks/useSeasonQuery";
 import { formatPageTitle, useDocumentTitle } from "../hooks/useDocumentTitle";
 import { parseContentId } from "../data/content";
+import { askToJoinDiscord } from "../lib/discord-prompt";
 
 export interface DetailsPageProps {
   /** Override route param — used by legacy `/media/...` routes. */
@@ -18,6 +19,7 @@ export default function DetailsPage(props: DetailsPageProps = {}) {
   const id = props.id ?? params.id;
   const navigate = useNavigate();
   const [selectedEpisode, setSelectedEpisode] = useState<string | null>(null);
+  useEffect(askToJoinDiscord, []);
   const [userSelectedSeason, setUserSelectedSeason] = useState<number | null>(null);
   const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
 
