@@ -10,6 +10,7 @@ import {
 import { useWatchContentQuery } from "../hooks/useWatchContentQuery";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { parseContentId } from "../data/content";
+import { ANDROID_APP } from "../lib/android-app";
 import { askToJoinDiscord } from "../lib/discord-prompt";
 
 // --- Provider system ---
@@ -516,7 +517,7 @@ export default function WatchPage(props: WatchPageProps = {}) {
   const episode = props.episode ?? params.episode;
   const navigate = useNavigate();
   const { addToHistory, getEntry, isReady } = useWatchHistory();
-  useEffect(askToJoinDiscord, []);
+  useEffect(() => askToJoinDiscord(ANDROID_APP), []);
 
   const parsed = contentId ? parseContentId(contentId) : null;
   const isValid =
